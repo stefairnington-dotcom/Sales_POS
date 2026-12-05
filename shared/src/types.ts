@@ -1,4 +1,4 @@
-/** All money values are integer minor units (pence) to avoid floating point errors. */
+/** All money values are integer minor units (cents) to avoid floating point errors. */
 export type Money = number;
 
 export interface User {
@@ -17,9 +17,9 @@ export interface Product {
   barcode?: string;
   name: string;
   categoryId: string;
-  /** Unit price excluding tax, in pence. */
+  /** Unit price excluding tax, in cents. */
   unitPrice: Money;
-  /** Tax rate as a fraction, e.g. 0.2 for 20% VAT. */
+  /** Tax rate as a fraction, e.g. 0.2 for 20% tax. */
   taxRate: number;
   /** Stock on hand, when the ERP reports it. */
   stock?: number;
@@ -81,6 +81,6 @@ export interface Order {
   lines: PricedLine[];
   totals: Totals;
   payments: Payment[];
-  /** Cash change due to the customer, in pence. */
+  /** Cash change due to the customer, in cents. */
   change: Money;
 }

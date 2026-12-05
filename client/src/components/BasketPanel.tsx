@@ -25,7 +25,7 @@ export function BasketPanel({ lines, totals, onQty, onRemove, onClear, onPay }: 
             <div className="line-info">
               <span className="line-name">{l.name}</span>
               <span className="muted small">
-                {formatMoney(l.gross / l.qty)} each{l.taxRate ? ` · VAT ${Math.round(l.taxRate * 100)}%` : ''}
+                {formatMoney(l.gross / l.qty)} each{l.taxRate ? ` · tax ${Math.round(l.taxRate * 100)}%` : ''}
               </span>
             </div>
             <div className="qty">
@@ -54,7 +54,7 @@ export function BasketPanel({ lines, totals, onQty, onRemove, onClear, onPay }: 
           <span>{formatMoney(totals.net)}</span>
         </div>
         <div>
-          <span>VAT</span>
+          <span>Tax</span>
           <span>{formatMoney(totals.tax)}</span>
         </div>
         <div className="grand">

@@ -47,7 +47,7 @@ export interface TenderResult {
 export function checkTender(due: Money, payments: Payment[]): TenderResult {
   if (payments.length === 0) return { ok: false, paid: 0, change: 0, error: 'No payment given' };
   if (payments.some((p) => !Number.isInteger(p.amount) || p.amount <= 0)) {
-    return { ok: false, paid: 0, change: 0, error: 'Payment amounts must be positive whole pence' };
+    return { ok: false, paid: 0, change: 0, error: 'Payment amounts must be positive whole cents' };
   }
   const paid = payments.reduce((s, p) => s + p.amount, 0);
   const card = payments.filter((p) => p.method === 'card').reduce((s, p) => s + p.amount, 0);
@@ -56,6 +56,10 @@ export function checkTender(due: Money, payments: Payment[]): TenderResult {
   return { ok: true, paid, change: paid - due };
 }
 
-export function formatMoney(pence: Money, currency = 'GBP'): string {
-  return new Intl.NumberFormat('en-GB', { style: 'currency', currency }).format(pence / 100);
+/** Display currency and locale for the till. Change here to switch currency everywhere. */
+export const CURRENCY = 'USD';
+export const LOCALE = 'en-US';
+
+export function formatMoney(minor: Money, currency = CURRENCY): string {
+  return new Intl.NumberFormat(LOCALE, { style: 'currency', currency }).format(minor / 100);
 }

@@ -8,7 +8,8 @@ interface Props {
   onClose: () => void;
 }
 
-const QUICK_NOTES = [500, 1000, 2000, 5000];
+const CURRENCY_SYMBOL = formatMoney(0).replace(/[\d.,\s]/g, '');
+const QUICK_NOTES = [500, 1000, 2000, 5000, 10000];
 
 export function PaymentModal({ due, onPay, onClose }: Props) {
   const [method, setMethod] = useState<PaymentMethod>('cash');
@@ -56,7 +57,7 @@ export function PaymentModal({ due, onPay, onClose }: Props) {
       {method === 'cash' ? (
         <>
           <label className="field">
-            <span>Cash tendered (£)</span>
+            <span>Cash tendered ({CURRENCY_SYMBOL})</span>
             <input
               className="search"
               inputMode="decimal"

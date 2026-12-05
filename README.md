@@ -14,7 +14,7 @@ Browser till (React)  --HTTPS-->  POS server (Node/Express)  --ERP API-->  Prof.
 
 - **client/**: the till app. React and TypeScript, built with Vite. It works in a PC browser and stacks the layout for tablets. Can be installed as a PWA.
 - **server/**: the POS server. It holds the ERP credentials, exposes a small `/api` for the till, and talks to the ERP only through the `ErpAdapter` interface (`server/src/erp/adapter.ts`).
-- **shared/**: types and pricing logic used by both sides. All money values are whole pence.
+- **shared/**: types and pricing logic used by both sides. All money values are whole cents. Display currency (USD) and locale are set in `shared/src/pricing.ts`.
 
 The server always re-prices orders from the ERP. It never trusts prices sent by the till.
 

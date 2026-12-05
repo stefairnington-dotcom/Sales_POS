@@ -1,4 +1,4 @@
-import { formatMoney, type Order } from '@pos/shared';
+import { formatMoney, LOCALE, type Order } from '@pos/shared';
 import { Modal } from './Modal';
 
 export function Receipt({ order, onNewSale }: { order: Order; onNewSale: () => void }) {
@@ -15,7 +15,7 @@ export function Receipt({ order, onNewSale }: { order: Order; onNewSale: () => v
         <div className="r-center">
           <strong>Sales POS</strong>
           <div>{order.documentNo}</div>
-          <div>{when.toLocaleString('en-GB')}</div>
+          <div>{when.toLocaleString(LOCALE)}</div>
           <div>Served by {order.cashier.name}</div>
           {!order.customer.walkIn && (
             <div>
@@ -38,7 +38,7 @@ export function Receipt({ order, onNewSale }: { order: Order; onNewSale: () => v
           <span>{formatMoney(order.totals.net)}</span>
         </div>
         <div className="r-row">
-          <span>VAT</span>
+          <span>Tax</span>
           <span>{formatMoney(order.totals.tax)}</span>
         </div>
         <div className="r-row r-total">
@@ -81,10 +81,10 @@ function receiptText(o: Order): string {
   const rows = o.lines.map((l) => `${l.qty} x ${l.name}  ${formatMoney(l.gross)}`);
   return [
     `Receipt ${o.documentNo}`,
-    new Date(o.createdAt).toLocaleString('en-GB'),
+    new Date(o.createdAt).toLocaleString(LOCALE),
     '',
     ...rows,
     '',
-    `Total ${formatMoney(o.totals.gross)} (VAT ${formatMoney(o.totals.tax)})`,
+    `Total ${formatMoney(o.totals.gross)} (tax ${formatMoney(o.totals.tax)})`,
   ].join('\n');
 }

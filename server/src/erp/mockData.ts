@@ -23,7 +23,7 @@ const p = (
   taxRate = 0.2,
 ): Product => ({ id, code, name, categoryId, unitPrice, taxRate, barcode, stock: 50 });
 
-// Prices are net of VAT, in pence.
+// Prices are net of tax, in cents.
 export const products: Product[] = [
   p('p01', 'FX-WS450', 'Wood screws 4x50mm (box 200)', 'fixings', 595, '5000000000011'),
   p('p02', 'FX-CS10', 'Coach screws M10x100 (10)', 'fixings', 450, '5000000000028'),

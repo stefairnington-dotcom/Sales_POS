@@ -56,8 +56,8 @@ describe('POS API with mock ERP', () => {
       body: JSON.stringify({
         customerId: 'c0',
         lines: [
-          { productId: 'p01', qty: 2 }, // wood screws 595 + 20% VAT
-          { productId: 'p09', qty: 1 }, // gate bolt 575 + 20% VAT
+          { productId: 'p01', qty: 2 }, // wood screws 595 + 20% tax
+          { productId: 'p09', qty: 1 }, // gate bolt 575 + 20% tax
         ],
         payments: [{ method: 'cash', amount: 3000 }],
       }),
