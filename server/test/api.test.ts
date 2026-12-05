@@ -43,10 +43,10 @@ describe('POS API with mock ERP', () => {
   });
 
   it('searches products and finds by barcode', async () => {
-    const list = await (await call('/products?search=sandwich')).json();
-    expect(list.map((p: { code: string }) => p.code)).toEqual(['FD-SAN', 'FD-CHS']);
+    const list = await (await call('/products?search=steel')).json();
+    expect(list.map((p: { code: string }) => p.code)).toEqual(['MT-ANG40', 'MT-FLT50', 'MT-BOX40']);
     const byCode = await (await call('/products/barcode/5000000000011')).json();
-    expect(byCode.name).toBe('Tea');
+    expect(byCode.name).toBe('Wood screws 4x50mm (box 200)');
     expect((await call('/products/barcode/nope')).status).toBe(404);
   });
 
@@ -56,17 +56,17 @@ describe('POS API with mock ERP', () => {
       body: JSON.stringify({
         customerId: 'c0',
         lines: [
-          { productId: 'p01', qty: 2 }, // tea 125 + 20% = 150 each
-          { productId: 'p09', qty: 1 }, // sandwich 350, zero rated
+          { productId: 'p01', qty: 2 }, // wood screws 595 + 20% VAT
+          { productId: 'p09', qty: 1 }, // gate bolt 575 + 20% VAT
         ],
-        payments: [{ method: 'cash', amount: 1000 }],
+        payments: [{ method: 'cash', amount: 3000 }],
       }),
     });
     expect(res.status).toBe(201);
     const order = await res.json();
     expect(order.documentNo).toMatch(/^SO\d+$/);
-    expect(order.totals).toEqual({ net: 600, tax: 50, gross: 650, itemCount: 3 });
-    expect(order.change).toBe(350);
+    expect(order.totals).toEqual({ net: 1765, tax: 353, gross: 2118, itemCount: 3 });
+    expect(order.change).toBe(882);
     expect(order.cashier.name).toBe('Alex Cashier');
   });
 

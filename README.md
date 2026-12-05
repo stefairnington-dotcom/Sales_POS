@@ -27,7 +27,7 @@ npm install
 npm run dev        # server on :3001, till on http://localhost:5173
 ```
 
-Demo PINs: `1234` (Alex Cashier) and `9999` (Sam Manager). Demo barcodes start `50000000000`, e.g. `5000000000011` is Tea.
+Demo PINs: `1234` (Alex Cashier) and `9999` (Sam Manager). Demo barcodes start `50000000000`, e.g. `5000000000011` is a box of wood screws. The mock catalogue is building hardware and metal stock.
 
 Production-style: `npm run build && npm start` serves the built till from the POS server on port 3001.
 
