@@ -1,0 +1,19 @@
+{
+  "name": "sales-pos",
+  "private": true,
+  "version": "0.1.0",
+  "description": "EPOS-style order entry front end for the Prof.IT ERP",
+  "workspaces": ["shared", "server", "client"],
+  "scripts": {
+    "dev": "concurrently -n server,client -c blue,green \"npm run dev -w server\" \"npm run dev -w client\"",
+    "build": "npm run build -w client",
+    "start": "npm run start -w server",
+    "test": "npm test -w shared -w server",
+    "typecheck": "npm run typecheck -w shared -w server -w client"
+  },
+  "devDependencies": {
+    "concurrently": "^10.1.0",
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.2"
+  }
+}
