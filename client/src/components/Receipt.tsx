@@ -1,4 +1,5 @@
 import { formatMoney, LOCALE, type Order } from '@pos/shared';
+import { DEMO } from '../api';
 import { Modal } from './Modal';
 
 export function Receipt({ order, onNewSale }: { order: Order; onNewSale: () => void }) {
@@ -61,10 +62,12 @@ export function Receipt({ order, onNewSale }: { order: Order; onNewSale: () => v
         <div className="r-center">Thank you</div>
       </div>
       <div className="actions">
-        <button className="btn" onClick={() => window.print()}>
-          Print receipt
-        </button>
-        {emailHref && (
+        {!DEMO && (
+          <button className="btn" onClick={() => window.print()}>
+            Print receipt
+          </button>
+        )}
+        {!DEMO && emailHref && (
           <a className="btn" href={emailHref}>
             Email receipt
           </a>

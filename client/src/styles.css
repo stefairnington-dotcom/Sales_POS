@@ -42,6 +42,7 @@ h2 { font-size: 1.15rem; }
 .topbar { display: flex; align-items: center; gap: 12px; padding: 6px 16px; background: var(--brand); color: var(--brand-ink); }
 .topbar .muted { color: #c9d4e3; }
 .spacer { flex: 1; }
+.demo-tag { font-size: 0.8rem; background: rgba(255, 255, 255, 0.15); padding: 3px 10px; border-radius: 999px; }
 .till-body { flex: 1; min-height: 0; display: grid; grid-template-columns: 1fr minmax(320px, 400px); gap: 12px; padding: 12px; }
 .panel { background: var(--panel); border-radius: var(--radius); border: 1px solid var(--line); padding: 12px; min-height: 0; display: flex; flex-direction: column; gap: 10px; }
 

@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useReducer, useState } from 'react';
 import type { Customer, Order, Payment, Product, User } from '@pos/shared';
-import { api } from '../api';
+import { api, DEMO } from '../api';
 import { basketReducer, previewBasket } from '../basket';
 import { BasketPanel } from './BasketPanel';
 import { CustomerPicker } from './CustomerPicker';
@@ -60,6 +60,7 @@ export function TillScreen({ user, onLogout }: { user: User; onLogout: () => voi
     <div className="till">
       <header className="topbar">
         <strong>Sales POS</strong>
+        {DEMO && <span className="demo-tag">Demo · sample data</span>}
         <button className="btn ghost" onClick={() => setModal('customer')}>
           Customer: <strong>{customer?.name ?? '…'}</strong>
         </button>

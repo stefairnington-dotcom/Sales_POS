@@ -33,6 +33,10 @@ Production-style: `npm run build && npm start` serves the built till from the PO
 
 Other scripts: `npm test`, `npm run typecheck`.
 
+### Browser-only demo
+
+`npm run build:demo -w client` builds a static demo into `client/dist-demo/` that runs the mock ERP inside the page, so it needs no server and can be hosted anywhere. Sales reset when the page reloads, and print/email buttons are hidden in this mode.
+
 ## Configuration
 
 | Variable | Default | Meaning |
